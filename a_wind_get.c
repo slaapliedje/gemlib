@@ -346,7 +346,7 @@ mt_wind_get (short WindowHandle, short What,
 			break;
 		case WF_INFO:
 		case WF_NAME:
-			aes_intin_ptr(2, short *) = namebuf;
+			aes_intin_setptr(2, namebuf);
 			namebuf[0] = -1;
 			*(ptr ++) = 4;								/* aes_control[1] */
 			break;
@@ -381,7 +381,7 @@ mt_wind_get (short WindowHandle, short What,
 		char *name;
 		char *dst;
 
-		name = aes_intout_ptr(1, char *);
+		name = aes_intout_getptr(1, char *);
 		if (name != (char *)-1)
 		{
 			/* name was returned as address (MagiC) */

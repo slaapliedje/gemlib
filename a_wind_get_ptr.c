@@ -48,7 +48,7 @@ mt_wind_get_ptr (short WindowHandle, short What, void **v, short *global_aes)
 
 	AES_TRAP(aes_params);
 	
-	*v = aes_intout_ptr(1, void *);
+	*v = aes_intout_getptr(1, void *);
 
 	return (aes_intout[0]);
 }

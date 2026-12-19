@@ -10,7 +10,14 @@
  *  
  */
 
-#ifdef __GNUC__
+#if defined(__i386__) || defined(__x86_64__)
+long trap2(long d0, void *d1);		/* crt0: int 0x82 */
+
+void _appl_yield(void)
+{
+	trap2(201, 0);
+}
+#elif defined(__GNUC__)
 void _appl_yield(void)
 {
 	__asm__ volatile (

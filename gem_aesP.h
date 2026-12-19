@@ -19,7 +19,12 @@
 #endif
 
 
-#if defined(__GNUC__) && !defined(__NO_INLINE__)
+#if defined(__i386__) || defined(__x86_64__)
+
+long trap2(long d0, void *d1);		/* crt0: int 0x82 */
+#define AES_TRAP(aespb) trap2(200, &aespb)
+
+#elif defined(__GNUC__) && !defined(__NO_INLINE__)
 
 static inline void
 _aes_trap (AESPB * aespb)
@@ -106,6 +111,28 @@ static __inline void **__aes_intin_ptr(short n, short *aes_intin)
 #define aes_intout_ptr(n, t)  *((t *)((void **)(aes_intout+(n))))
 #define aes_intin_ptr(n, t)  *((t *)((void **)(aes_intin+(n))))
 
+#endif
+
+/* An address in an int_in/int_out word pair (wind_set and wind_get).
+ * TOS/x86 keeps the 68000's order there, high word first, so that source
+ * which splits an address by hand still works; elsewhere this is the
+ * native store. */
+#if defined(__i386__) || defined(__x86_64__)
+static __inline void __aes_setptr(short *w, const void *p)
+{
+	unsigned long v = (unsigned long)p;
+	w[0] = (short)(v >> 16);
+	w[1] = (short)v;
+}
+static __inline void *__aes_getptr(const short *w)
+{
+	return (void *)(((unsigned long)(unsigned short)w[0] << 16) | (unsigned short)w[1]);
+}
+#define aes_intin_setptr(n, p)    __aes_setptr(aes_intin + (n), (p))
+#define aes_intout_getptr(n, t)   ((t)__aes_getptr(aes_intout + (n)))
+#else
+#define aes_intin_setptr(n, p)    (aes_intin_ptr(n, const void *) = (p))
+#define aes_intout_getptr(n, t)   aes_intout_ptr(n, t)
 #endif
 
 

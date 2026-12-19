@@ -1,6 +1,14 @@
 #include "gem_vdiP.h"
 
-#ifdef __GNUC__
+#if defined(__i386__) || defined(__x86_64__)
+long trap2(long d0, void *d1);		/* crt0: int 0x82 */
+
+/* -1 with a GDOS, 0 without (trap #2 with -2 answers -2) */
+short vq_gdos(void)
+{
+	return (short)trap2(-2, 0) != -2 ? -1 : 0;
+}
+#elif defined(__GNUC__)
 short vq_gdos(void)
 {
 	register long ret __asm__("d0");

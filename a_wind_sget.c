@@ -22,7 +22,7 @@ mt_wind_sget (short WindowHandle, short What,
 
 	aes_intin[0] = WindowHandle;
 	aes_intin[1] = What;
-	aes_intin_ptr(2, char *) = str;
+	aes_intin_setptr(2, str);
 
 	AES_TRAP(aes_params);
 

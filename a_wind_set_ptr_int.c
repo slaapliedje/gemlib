@@ -24,7 +24,7 @@ mt_wind_set_ptr_int (short WindowHandle, short What, void *v, short W3, short *g
 
 	aes_intin[0]                  = WindowHandle;
 	aes_intin[1]                  = What;
-	*(void**)(aes_intin +2) = v;
+	aes_intin_setptr(2, v);
 	aes_intin[4]                  = W3;
 	aes_intin[5]                  = 0;
 

@@ -18,7 +18,7 @@
 #endif
 
 
-#if defined(__GNUC__) && !defined(__NO_INLINE__)
+#if defined(__GNUC__) && !defined(__NO_INLINE__) && !defined(__i386__) && !defined(__x86_64__)
 
 static inline void
 _vdi_trap_esc (VDIPB * vdipb,

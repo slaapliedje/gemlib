@@ -1,6 +1,11 @@
 #include "gem_aesP.h"
 
-#ifdef __GNUC__
+#if defined(__i386__) || defined(__x86_64__)
+void aes(AESPB *pb)
+{
+	trap2(200, pb);
+}
+#elif defined(__GNUC__)
 void aes(AESPB *pb)
 {
 	register long d1 __asm__("d1") = (long)pb;

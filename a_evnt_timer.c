@@ -24,12 +24,21 @@
 short
 mt_evnt_timer (unsigned long interval, short *global_aes)
 {
+#if defined(__i386__) || defined(__x86_64__)
+	/* low word first, as the AES reads it; the 68k code below picks the
+	 * words out of the long in memory, which is big-endian only */
+	AES_PARAMS(24,2,1,0,0);
+
+	aes_intin[0] = (short)interval;
+	aes_intin[1] = (short)(interval >> 16);
+#else
 	unsigned short *i = (unsigned short *)&interval;
 
 	AES_PARAMS(24,2,1,0,0);
 
 	aes_intin[0] = i[1];
 	aes_intin[1] = i[0];
+#endif
 
 	AES_TRAP(aes_params);
 
