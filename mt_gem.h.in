@@ -1910,6 +1910,10 @@ typedef  struct
 #define MX_ENABLE3D		10  /**< enable or disable the 3D look (MagiC 3), see mt_objc_sysvar() */
 #define MENUCOL			11  /**< get current color of menu bar (MagiC 6), see mt_objc_sysvar() */
 
+#if defined(__i386__) || defined(__x86_64__)
+/* TOS/x86: the AES has these as the 68000 laid them out (2-byte alignment) */
+#pragma pack(push, 2)
+#endif
 /** Mouse Form Definition Block, see mt_graf_mouse() */
 typedef struct mouse_form
 {
@@ -2198,6 +2202,10 @@ typedef struct
 	short m_w;		/**< Width of the rectangle */
 	short m_h;		/**< Height of the rectangle */
 } MOBLK;
+#if defined(__i386__) || defined(__x86_64__)
+#pragma pack(pop)
+#endif
+
 
 /** Mouse event */
 typedef struct mouse_event_type
